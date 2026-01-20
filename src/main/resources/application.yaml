@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: jung
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tms
+    username: tmsusr
+    password: honam12#$
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      idle-timeout: 300000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      leak-detection-threshold: 60000
+
+  jpa:
+    hibernate:
+      ddl-auto: update   # 개발환경: update 권장 (운영은 validate/none)
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        highlight_sql: true
+        use_sql_comments: true
+        jdbc:
+          time_zone: Asia/Seoul
+
+logging:
+  level:
+    root: INFO
+    # Hibernate SQL 출력
+    org.hibernate.SQL: DEBUG
+
+    # 바인딩 파라미터 출력 (Hibernate 6)
+    org.hibernate.orm.jdbc.bind: TRACE
+
+    # 결과값 추출 로그까지 (필요 시)
+    org.hibernate.orm.jdbc.extract: TRACE
+
+    # 트랜잭션/스프링 JPA 동작 흐름
+    org.springframework.orm.jpa: DEBUG
+    org.springframework.transaction: TRACE
+
+    com.zaxxer.hikari: DEBUG
