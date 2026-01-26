@@ -4,6 +4,7 @@ import jsw.api.user.dto.*;
 import jsw.api.user.model.User;
 import jsw.api.user.repository.UserRepository;
 import jsw.api.user.service.UserService;
+import jsw.com.PasswordUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -64,7 +65,7 @@ public class UserServiceImpl implements UserService {
         if ("I".equals(p.getCrudMode())){
             User user = new User();
             user.setUsrId(p.getUserId());
-            user.setPassword(p.getPassword());
+            user.setPassword(PasswordUtil.hash(p.getPassword()));
             user.setRegdt(LocalDate.now());
             user.setAuthCode(p.getAuth());
             user.setUsrNm(p.getUserNm());
@@ -74,7 +75,7 @@ public class UserServiceImpl implements UserService {
         } else if ("U".equals(p.getCrudMode())) {
             String userId = p.getUserId();
             User user =  userRepository.findByUsrId(userId);
-            user.setPassword(p.getPassword());
+            user.setPassword(PasswordUtil.hash(p.getPassword()));
             user.setAuthCode(p.getAuth());
             user.setUsrNm(p.getUserNm());
             user.setPhoneNumber(p.getPhoneNum());
@@ -90,7 +91,6 @@ public class UserServiceImpl implements UserService {
 
         UserDetailRspns rspns = new UserDetailRspns();
         rspns.setUserId(user.getUsrId());
-        rspns.setPassword(user.getPassword());
         rspns.setUserNm(user.getUsrNm());
         rspns.setAuth(user.getAuthCode());
         rspns.setPhoneNum(user.getPhoneNumber());

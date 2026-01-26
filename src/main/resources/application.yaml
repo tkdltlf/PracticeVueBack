@@ -45,3 +45,7 @@ logging:
     org.springframework.transaction: TRACE
 
     com.zaxxer.hikari: DEBUG
+
+jwt:
+  secret: "7f9c2d8e1a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d"
+  access-token-exp-min: 1800000
