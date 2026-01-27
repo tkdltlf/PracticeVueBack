@@ -9,4 +9,5 @@ public interface LoginService {
 
     boolean userIdValidation(String userId);
     Map<String,Object> login(UserLoginParamtr paramtr);
+    boolean passwordInit(String userId);
 }

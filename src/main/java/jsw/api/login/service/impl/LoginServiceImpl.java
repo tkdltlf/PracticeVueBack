@@ -60,4 +60,19 @@ public class LoginServiceImpl implements LoginService {
 
         return response;
     }
+
+    @Override
+    public boolean passwordInit(String userId) {
+        User user = userRepository.findByUsrId(userId);
+        String password = "1234";
+
+        if (user == null){
+            return false; //아이디 없을 경우 true반환
+        }
+
+        String hash = PasswordUtil.hash(password);
+        user.setPassword(hash);
+        userRepository.save(user);
+        return true;
+    }
 }

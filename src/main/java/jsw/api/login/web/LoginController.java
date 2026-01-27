@@ -30,7 +30,7 @@ public class LoginController {
 
     @PostMapping("/validation")
     public ResponseEntity<?> postUserValidation(@ModelAttribute UserLoginParamtr paramtr){
-         boolean exits =  loginService.userIdValidation(paramtr.getUserId());
+        boolean exits =  loginService.userIdValidation(paramtr.getUserId());
         if (exits == true){
             return ResponseEntity.ok(exits);
         }else {
@@ -67,7 +67,7 @@ public class LoginController {
             }
 
             ResponseCookie cookie = ResponseCookie.from("access_token", token)
-                    .httpOnly(true)
+                    //.httpOnly(true)
                     .secure(true) // 로컬 http 개발이면 false 또는 프로필 분기 권장
                     .path("/")
                     .maxAge(Duration.ofSeconds(expSeconds))
@@ -122,12 +122,26 @@ public class LoginController {
     @PostMapping("/logout")
     public ResponseEntity<?> logout(HttpServletRequest request){
         ResponseCookie responseCookie = ResponseCookie.from("access_token", "")
-                .httpOnly(true)
+                //.httpOnly(true)
                 .secure(true)              // 로컬 http 개발이면 false 또는 프로필 분기
                 .path("/")                 // 로그인 때 path("/")로 만들었으면 동일해야 함
                 .sameSite("Lax")           // 로그인 때와 동일하게
                 .maxAge(Duration.ZERO)     // 즉시 만료(삭제)
                 .build();
         return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE, responseCookie.toString()).body("logout");
+    }
+
+    @PostMapping("/password/init")
+    public ResponseEntity<?> passwordInit(@ModelAttribute UserLoginParamtr paramtr){
+
+        boolean exits =  loginService.passwordInit(paramtr.getUserId());
+        if (exits == true){
+            return ResponseEntity.ok(exits);
+        }else {
+            exits = false;
+            return ResponseEntity
+                    .status(HttpStatus.CONFLICT)
+                    .body("계정이 없습니다.");
+        }
     }
 }
