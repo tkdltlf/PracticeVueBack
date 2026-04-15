@@ -16,6 +16,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.Duration;
+import java.time.OffsetDateTime;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -57,11 +59,10 @@ public class LoginController {
             // tokenExp가 "쿠키 Max-Age로 쓸 TTL(초)"라고 가정
             long expSeconds = 0L;
             Object expObj = response.get("tokenExp");
-            if (expObj instanceof Number n) {
-                expSeconds = n.longValue();
-            } else if (expObj instanceof String s && !s.isBlank()) {
-                expSeconds = Long.parseLong(s);
-            } else {
+
+            if (expObj instanceof Date d) {
+                expSeconds = d.toInstant().getEpochSecond();
+            }  else {
                 // exp가 없으면 기본값(예: 1시간) 또는 예외 처리
                 expSeconds = 60 * 60;
             }

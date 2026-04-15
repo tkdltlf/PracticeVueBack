@@ -2,11 +2,45 @@ spring:
   application:
     name: jung
 
+
+  ai:
+    ollama:
+      base-url:  http://172.27.11.22:11434/
+
+      chat:
+        options:
+          model: exaone3.5:latest
+
+      embedding:
+        options:
+          model: qwen3-embedding:latest
+
+    vectorstore:
+      qdrant:
+        host: localhost
+        port: 6334
+        api-key:
+        collection-name: test_jsw
+        use-tls: false
+        initialize-schema: true
+     # pgvector:
+     #   index-type: HNSW
+     #   distance-type: COSINE_DISTANCE
+     #   dimensions: 768
+     #   initialize-schema: false
+
   datasource:
-    url: jdbc:postgresql://localhost:5432/tms
-    username: tmsusr
-    password: honam12#$
-    driver-class-name: org.postgresql.Driver
+    tms:
+      hikari:
+        jdbc-url: jdbc:postgresql://localhost:5432/tms
+        username: tmsusr
+        password: honam12#$
+    vector:
+      hikari:
+        jdbc-url: jdbc:postgresql://localhost:5433/aidb
+        username: postgres
+        password: postgres
+
     hikari:
       maximum-pool-size: 10
       minimum-idle: 2
@@ -48,4 +82,4 @@ logging:
 
 jwt:
   secret: "7f9c2d8e1a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d"
-  access-token-exp-min: 1800000
+  access-token-exp-min: 3600000
